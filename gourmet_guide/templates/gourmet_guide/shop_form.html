@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop list</title>
+</head>
+<body>
+    <!-- どのテンプレートを使用するか指定 -->
+    {% extends 'layout.html' %} 
+
+    <!-- コンテンツ開始 -->
+    {% block content %}
+    <h1>お店一覧{{ object|yesno:'更新,作成' }}</h1>
+    <form action="" method="POST" enctype="multipart/form-data">
+
+      {% csrf_token %}
+    
+      {{ form.as_p }}
+    
+      <button type="submit" class="submit">
+    
+        {{ object|yesno:'更新,作成' }}
+      </button>
+    </form>
+    
+    <div>
+      <a href="Javascript:history.back()">&lt; 戻る</a>
+    </div>    
+    
+     <!-- コンテンツ終了 -->
+
+    {% endblock %}
+
+
+</body>
+</html>

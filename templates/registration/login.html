@@ -1,0 +1,33 @@
+{% extends '../layout.html' %}
+{% block content %}
+<h1>Login</h1>
+<section class='common-form'>
+      {# フォームにエラーがある場合（ユーザー名/パスワードが間違っているなど） #}
+    {% if form.errors %}
+        <p class='error-msg'>Your username and password didn't match. Please try again.</p>
+    {% endif %}
+
+      {# nextパラメータがある場合（ログイン後のリダイレクト先が指定されている） #}
+      {# 例: /shop/detail/5/ にアクセス → ログインページへ → ログイン後に /shop/detail/5/ へ戻る #}
+    {% if next %}
+          {# 既にログイン済みだが権限がない場合 #}
+        {% if user.is_authenticated %}
+            <p class='error-msg'>Your account doesn't have access to this page. To proceed,
+            please login with an account that has access.</p>
+          {# 未ログインで保護されたページにアクセスしようとした場合 #}
+        {% else %}
+            <p class='error-msg'>Please login to see this page.</p>
+        {% endif %}
+    {% endif %}
+
+      {# ログインフォーム: POSTメソッドでloginビューに送信 #}
+    <form action='{% url "login" %}' method='post'>
+        {% csrf_token %}
+          {# ログイン後のリダイレクト先を保持する隠しフィールド #}
+        <input type='hidden' name='next' value='{{ next }}'/>
+        {{ form.as_p }}
+        <button type='submit'>Login</button>
+    </form>
+</section>
+
+{% endblock %}
